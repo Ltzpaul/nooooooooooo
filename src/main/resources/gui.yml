@@ -1,0 +1,97 @@
+# ============================================================================
+#  HAVEN LEGENDARY - gui.yml
+# ============================================================================
+settings:
+  filler: BLACK_STAINED_GLASS_PANE
+  border: GRAY_STAINED_GLASS_PANE
+  click-sound: "ui.button.click"
+  back: { material: ARROW, name: "&c« Back" }
+  close: { material: BARRIER, name: "&cClose" }
+  next: { material: SPECTRAL_ARROW, name: "&aNext page »" }
+  previous: { material: SPECTRAL_ARROW, name: "&a« Previous page" }
+
+main:
+  title: "&8✦ &6&lHaven Legendary &8✦"
+  rows: 5
+  buttons:
+    weapons:
+      slot: 20
+      material: NETHERITE_SWORD
+      name: "&6&lLegendary Weapons"
+      lore: ["&7Browse every legendary weapon,", "&7its stats and abilities."]
+    crafting:
+      slot: 22
+      material: CRAFTING_TABLE
+      name: "&e&lWeapon Crafting"
+      lore: ["&7See the crafting recipe of", "&7each legendary weapon."]
+    weapon-info:
+      slot: 24
+      material: BOOK
+      name: "&b&lWeapon Information"
+      lore: ["&7How rarities, cooldowns and", "&7upgrades work."]
+    weapon-info:
+  title: "&8Weapon Information"
+  rarities: { material: NETHER_STAR, name: "&6Rarities", lore: ["&fCommon &7< &aUncommon &7< &9Rare &7< &5Epic &7< &6Legendary &7< &dMythic", "&7Rarity is shown on every item."] }
+  cooldowns: { material: CLOCK, name: "&bCooldowns", lore: ["&7Each weapon has its own cooldown.", "&7It is stored on YOU, so swapping", "&7or duplicating items does not reset it."] }
+  upgrades: { material: ANVIL, name: "&dUpgrades", lore: ["&7Hold a weapon and use &f/hl upgrade&7.", "&7Higher levels deal more damage and", "&7shorten the cooldown."] }
+  security: { material: SHIELD, name: "&aAuthenticity", lore: ["&7Every genuine item is cryptographically", "&7signed. Renamed or edited items are ignored."] }
+
+spawner-info:
+  title: "&8Spawner Information"
+  overview:
+    material: SPAWNER
+    name: "&d&lHow spawners work"
+    lore:
+      - "&7Kill mobs for a small chance to get"
+      - "&7that mob's spawner."
+      - "&7Right-click a placed spawner with an"
+      - "&7identical spawner item to merge them."
+      - "&7Breaking the block returns the whole"
+      - "&7stack as ONE compressed item."
+  stack: { name: "&e{mob} Spawner", lore: ["&7Stack amount: &a{count}"] }
+  nerf:
+    material: REDSTONE
+    name: "&c&lBalance settings"
+    lore:
+      - "&7Spawn delay: &f{min}-{max} ticks"
+      - "&7Mobs per cycle: &f{spawncount}"
+      - "&7Max nearby mobs: &f{nearby}"
+      - "&7Player range: &f{range} &7Spawn range: &f{spawnrange}"
+      - "&7Area cap: &f{areamax} &7mobs / {area} blocks"
+      - "&7Stack speed mode: &f{mode} &7(max x{maxmult})"
+      - "&8A huge stack never means huge spawn speed."
+
+my-items:
+      slot: 32
+      material: CHEST
+      name: "&a&lMy Custom Items"
+      lore: ["&7Legendary weapons and spawners", "&7currently in your inventory."]
+
+weapon-list:
+  title: "&8Legendary Weapons"
+  crafting-title: "&8Weapon Crafting"
+  click-hint-weapons: "&eClick for details"
+  click-hint-crafting: "&eClick to see the recipe"
+  unavailable-material: BARRIER
+
+weapon-detail:
+  title: "&8{weapon}"
+  damage: { material: IRON_SWORD, name: "&cDamage", lore: ["&7Ability damage: &c{damage}", "&7Melee multiplier: &fx{melee}"] }
+  ability: { material: BLAZE_POWDER, name: "&6Ability: &e{ability}" }
+  cooldown: { material: CLOCK, name: "&bCooldown", lore: ["&7{cooldown} seconds"] }
+  recipe: { material: CRAFTING_TABLE, name: "&eCrafting Recipe", lore: ["&7Click to view the recipe"] }
+  upgrade: { material: ANVIL, name: "&dUpgrades", lore-enabled: ["&7Max level: &f{max}", "&7Damage per level: &a+{dmg}%", "&7Cooldown per level: &a-{cd}%", "&8Use /hl upgrade while holding it"], lore-disabled: ["&7Upgrades are disabled."] }
+
+recipe:
+  title: "&8Recipe: {weapon}"
+  no-recipe: "&cThis weapon has no recipe."
+
+spawner-info:
+  title: "&8Spawner Information"
+  overview: { material: SPAWNER, name: "&d&lHow spawners work" }
+  stack: { name: "&e{mob} Spawner", lore: ["&7Stack amount: &a{count}"] }
+  nerf: { material: REDSTONE, name: "&cBalance settings" }
+
+my-items:
+  title: "&8My Custom Items"
+  empty: "&7You carry no legendary items."

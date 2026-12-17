@@ -1,0 +1,143 @@
+# ============================================================================
+#  HAVEN LEGENDARY - spawners.yml
+#  Mob kill -> spawner drop, infinite spawner stacking and the spawner nerf.
+#  All probabilities are percentages (0.30 = 0.30 %).
+# ============================================================================
+
+spawner-drop:
+  enabled: true
+  # Only kills by a player count (recommended for an economy server).
+  player-kill-only: true
+  # Used for a whitelisted mob that has no own chance-percent.
+  global-default-chance-percent: 0.20
+  # If true, mobs NOT listed below also use the global default (disables the whitelist idea).
+  use-default-for-unlisted-mobs: false
+  # Hard cap after looting is added.
+  max-chance-percent: 5.0
+  # Extra percent points per Looting level on the held weapon.
+  looting-bonus-percent-per-level: 0.05
+  # true = put into the killer's inventory (overflow drops), false = normal mob drop.
+  give-directly-to-inventory: false
+  disabled-worlds: []
+  # Mobs that came from a spawner / egg / breeding etc. never drop spawners.
+  exclude-spawner-mobs: true
+  excluded-spawn-reasons: [SPAWNER, SPAWNER_EGG, DISPENSE_EGG, BREEDING, EGG, BUILD_IRONGOLEM, BUILD_SNOWMAN, BUILD_WITHER, COMMAND, CUSTOM, TRIAL_SPAWNER]
+  # Name-tagged mobs (typical grinder trick) never drop spawners.
+  exclude-named-mobs: true
+  anti-farm:
+    enabled: true
+    # Minimum seconds between two spawner drops for the same player.
+    per-player-cooldown-seconds: 20
+    # Maximum spawner drops per rolling hour for one player (0 = unlimited).
+    max-drops-per-hour: 6
+    # No drop when more than this many mobs of the same type stand within 3 blocks (mob-cramming grinders). 0 = off.
+    max-nearby-same-type: 12
+  # EDITABLE WHITELIST: only these mobs can drop their spawner. Add any spawnable EntityType name.
+  mobs:
+    ZOMBIE:   { chance-percent: 0.30 }
+    SKELETON: { chance-percent: 0.30 }
+    CREEPER:  { chance-percent: 0.30 }
+    SPIDER:   { chance-percent: 0.30 }
+    ENDERMAN: { chance-percent: 0.15 }
+    BLAZE:    { chance-percent: 0.15 }
+    WITCH:    { chance-percent: 0.10 }
+  effects:
+    particles: ["TOTEM_OF_UNDYING:20:0.4:0.6:0.4:0.3"]
+    sounds: ["entity.experience_orb.pickup:1.0:0.6", "block.amethyst_block.chime:1.0:1.0"]
+
+spawner-item:
+  # {mob} = pretty mob name, {count} = formatted stack amount
+  name: "&e&l{mob} Spawner"
+  lore:
+    - "&7Mob: &f{mob}"
+    - "&7Stacked spawners: &a{count}"
+    - ""
+    - "&8Right-click a placed &f{mob} &8spawner"
+    - "&8with this item to merge it into the stack."
+    - "&8Breaking the block returns the whole stack."
+
+stacking:
+  enabled: true
+  # -1 = unlimited. Counts are stored as LONG; overflow is rejected, never wrapped.
+  max-stack: -1
+  # false: one item per click, true: the whole hand stack per click.
+  consume-whole-hand: false
+  # Sneak + right-click places the item as a normal NEW block instead of merging.
+  sneak-places-normally: true
+  # Fire a synthetic BlockPlaceEvent so WorldGuard/GriefPrevention/etc. can veto the merge.
+  check-build-permission: true
+  # Spawn eggs on spawners normally change the mob type -> would break typed stacks.
+  block-spawn-egg-changes: true
+  # Creative players could duplicate items; keep this false unless you know what you do.
+  allow-in-creative: false
+  # ALLOW = a plain vanilla spawner item places as a stack of 1; BLOCK = refuse to place it.
+  vanilla-spawner-items: ALLOW
+  effects:
+    particles: ["HAPPY_VILLAGER:12:0.4:0.4:0.4:0.0", "PORTAL:20:0.4:0.4:0.4:0.5"]
+    sounds: ["block.beacon.power_select:0.8:1.4"]
+
+breaking:
+  # DROP = item entity at the block, INVENTORY_OR_DROP = straight into the inventory when it fits.
+  drop-mode: DROP
+  # Creative breaking never yields an item (prevents duplication).
+  creative-drops: false
+  require-silk-touch: false
+  effects:
+    particles: ["SMOKE:10:0.3:0.3:0.3:0.02"]
+    sounds: ["block.chain.break:1.0:0.8"]
+
+protection:
+  # PROTECT = spawners are removed from the explosion block list (nothing is lost)
+  # DROP    = the block is destroyed and the whole stack drops as ONE compressed item
+  # VANILLA = explosion destroys the spawner (stack is lost - not recommended)
+  explosions: PROTECT
+  # Pistons cannot move spawner blocks (prevents movement / dupe exploits).
+  block-piston-movement: true
+  # Wither, endermen etc. cannot change spawner blocks.
+  protect-from-entity-block-changes: true
+
+nerf:
+  # Apply the nerf to spawners that already exist in loaded chunks (vanilla/old ones).
+  apply-to-existing-chunks: true
+  # Increase to force the nerf to be re-applied to every existing spawner after you edit values.
+  version: 1
+  # Base values (vanilla: 200-800 ticks, count 4, nearby 6, range 16, spawn-range 4)
+  base:
+    min-spawn-delay-ticks: 400     # 20 s
+    max-spawn-delay-ticks: 800     # 40 s
+    spawn-count: 2
+    max-nearby-entities: 6
+    required-player-range: 16
+    spawn-range: 4
+  # Optional overrides per mob (only the keys you list are replaced).
+  overrides:
+    BLAZE:
+      min-spawn-delay-ticks: 600
+      max-spawn-delay-ticks: 1000
+    ENDERMAN:
+      min-spawn-delay-ticks: 600
+      max-spawn-delay-ticks: 1000
+  # Cap on living mobs of the spawned type around the spawner (any spawner count).
+  area-cap:
+    enabled: true
+    radius: 12
+    max-active-mobs: 20
+  # How the stack size influences speed. The stack NEVER multiplies the amount of mobs per cycle.
+  #   NONE   : no effect (default-safest)
+  #   LOG    : factor = 1 + coefficient * log2(count)
+  #   SQRT   : factor = 1 + coefficient * (sqrt(count) - 1)
+  #   LINEAR : factor = 1 + coefficient * (count - 1)
+  # factor is clamped to max-speed-multiplier and the delay never drops below absolute-min-delay-ticks.
+  stack-mode:
+    mode: LOG
+    coefficient: 0.5
+    max-speed-multiplier: 2.5
+    absolute-min-delay-ticks: 160
+
+hologram:
+  # Optional TextDisplay above stacked spawners (non-persistent entity, recreated on chunk load).
+  enabled: false
+  format: "&e{mob} Spawner &7x&a{count}"
+  y-offset: 1.3
+  # Only show a hologram when the stack is larger than this.
+  min-count: 2

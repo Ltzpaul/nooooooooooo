@@ -1,0 +1,24 @@
+name: HavenLegendary
+version: '${project.version}'
+main: com.haven.legendary.HavenLegendary
+api-version: '1.21'
+description: Legendary resource-pack weapons, spawner drops and stackable (nerfed) spawners.
+authors: [Haven]
+commands:
+  havenlegendary:
+    description: Haven Legendary main command
+    usage: /<command> [menu|weapons|give|spawner|upgrade|reload|inspect|debug]
+    aliases: [hl, legendary]
+permissions:
+  havenlegendary.admin:
+    description: Administrative access (give, spawner, reload, inspect, debug)
+    default: op
+    children:
+      havenlegendary.use: true
+      havenlegendary.menu: true
+  havenlegendary.use:
+    description: Use legendary weapons, craft them and stack spawners
+    default: true
+  havenlegendary.menu:
+    description: Open the Haven Legendary menus
+    default: true

@@ -1,0 +1,65 @@
+# ============================================================================
+#  HAVEN LEGENDARY 1.0.0-BETA - config.yml
+#  Every value here can be changed and applied with /havenlegendary reload
+# ============================================================================
+
+# Prints extra diagnostics to the console (also togglable per-admin with /havenlegendary debug)
+debug: false
+
+security:
+  # Items carry an HMAC signature (key stored in plugins/HavenLegendary/secret.key).
+  # A renamed vanilla item, or an item whose NBT/PDC was hand-edited, fails verification and is ignored.
+  # NEVER delete secret.key on a live server: every existing legendary item would become invalid.
+  sign-items: true
+  # Log (at most once per item shape) when an unsigned/forged item is detected.
+  log-spoof-attempts: true
+
+effects:
+  # Master switches. Every individual effect is configured in weapons.yml / spawners.yml.
+  enabled: true
+  particles: true
+  sounds: true
+  # Multiplier applied to every particle count (0.0 - 1.0). Lower it to reduce client lag.
+  particle-density: 1.0
+  # Hard safety cap of particles per spawnParticle call.
+  max-particles-per-call: 40
+
+abilities:
+  # Worlds where weapon abilities cannot be used.
+  disabled-worlds: []
+  # Safety clamps applied to weapons.yml values when they are loaded (anti-misconfiguration).
+  max-damage: 30.0
+  max-range: 30.0
+  max-targets: 10
+  # Minimum delay between ANY two legendary abilities of one player (milliseconds).
+  global-cooldown-ms: 750
+  # Send "ability ready" action bar when the cooldown ends (one delayed task per cast, no repeating task).
+  notify-ready: true
+  cooldown-bar:
+    length: 10
+    filled: "&a■"
+    empty: "&8■"
+
+feedback:
+  # Show dealt damage on the attacker's action bar when using a legendary weapon.
+  damage-actionbar: true
+  # ACTIONBAR | CHAT | OFF  - message when a legendary weapon kills something.
+  kill-notification: ACTIONBAR
+
+recipes:
+  enabled: true
+  # Unlock the recipes in the recipe book when the player joins / after reload.
+  auto-discover: true
+
+commands:
+  # Upper bound for /havenlegendary spawner <player> <mob> [amount]
+  max-give-amount: 1000000000
+
+# Optional: send the weapon resource pack (HavenLegendary-ResourcePack.zip) to players on join.
+# Leave url empty if you already use server.properties "resource-pack" or another pack plugin
+# (a client can only have the server pack from ONE source - merge the pack folders instead).
+resource-pack:
+  url: ""        # direct download link to the zip, e.g. https://example.com/HavenLegendary-ResourcePack.zip
+  sha1: ""       # 40-char SHA-1 of the zip (so clients can cache it)
+  required: false
+  prompt: "&6Haven Legendary weapon models"

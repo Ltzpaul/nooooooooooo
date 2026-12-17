@@ -1,0 +1,239 @@
+# ============================================================================
+#  HAVEN LEGENDARY - weapons.yml
+#  Models come from the vanilla "item_model" component + the resource pack in
+#  /resourcepack (built from your peacemc_contents.zip, see MODEL_INVENTORY.md).
+#    material   : the real item type (decides vanilla mechanics only)
+#    item-model : namespace:name -> the client loads assets/<namespace>/items/<name>.json
+#  If the pack is not installed on the client the item shows as a "missing model" cube.
+# ============================================================================
+
+# Lore template. Special lines:  {description} and {ability_desc} expand to several lines.
+# Placeholders: {rarity} {ability} {damage} {cooldown} {level} {max_level} {range} {max_targets}
+lore-template:
+  - "{rarity}"
+  - ""
+  - "{description}"
+  - ""
+  - "&6Ability: &e{ability} &7(Right-click)"
+  - "{ability_desc}"
+  - ""
+  - "&7Ability damage: &c{damage}"
+  - "&7Cooldown: &b{cooldown}s"
+  - "&7Level: &f{level}&8/&7{max_level}"
+  - ""
+  - "&8Haven Legendary"
+
+# Upgrade framework. Level is stored (and signed) in the item's PersistentDataContainer.
+# Use /havenlegendary upgrade while holding the weapon. Costs are vanilla materials taken from the
+# inventory (only plain items without custom meta are counted, so special items are never consumed).
+upgrades:
+  enabled: true
+  max-level: 3
+  damage-bonus-per-level: 0.10        # +10 % ability and melee damage per level above 1
+  cooldown-reduction-per-level: 0.05  # -5 % cooldown per level above 1 (never below 50 % of base)
+  costs:
+    2: ["NETHERITE_INGOT:2", "DIAMOND_BLOCK:4"]
+    3: ["NETHERITE_INGOT:4", "NETHER_STAR:1"]
+
+weapons:
+  # ---------------------------------------------------------------- SWORD
+  excalibur:
+    enabled: true
+    material: NETHERITE_SWORD
+    item-model: "havenlegendary:excalibur"        # -> peacemc:newgenmc/legendary/excalibur_sword/normal
+    display-name: "&6&lExcalibur"
+    rarity: LEGENDARY
+    unbreakable: true
+    hide-attributes: false
+    melee-damage-multiplier: 1.0
+    description:
+      - "&7A blade of holy light that"
+      - "&7answers only to the worthy."
+    ability:
+      type: SLASH
+      name: "Holy Slash"
+      description:
+        - "&7Unleash a golden crescent wave that cuts"
+        - "&7through up to &f{max_targets} &7enemies within &f{range} &7blocks."
+      damage: 9.0
+      range: 7.0
+      width: 1.5
+      max-targets: 5
+      knockback: 0.5
+      knockback-lift: 0.25
+      cooldown-seconds: 8
+      potion-effects: ["slowness:40:0"]      # key:ticks:amplifier
+      # Particle spec: NAME:count:dx:dy:dz:speed   |  DUST:count:dx:dy:dz:speed:RRGGBB:size
+      effects:
+        cast:
+          sounds: ["entity.player.attack.sweep:1.0:0.8", "item.trident.return:0.6:1.6"]
+          particles: ["SWEEP_ATTACK:1:0:0:0:0"]
+        trail:
+          particles: ["END_ROD:2:0.12:0.12:0.12:0.01"]
+        arc:                                   # the crescent wave front
+          particles: ["DUST:2:0.05:0.05:0.05:0:FFD54A:1.5", "END_ROD:1:0.03:0.03:0.03:0.0"]
+        impact:
+          particles: ["CRIT:14:0.3:0.4:0.3:0.25", "DUST:6:0.3:0.4:0.3:0:FFF1A8:1.3"]
+          sounds: ["entity.lightning_bolt.impact:0.3:1.8", "block.amethyst_block.chime:0.8:1.4"]
+    recipe:
+      enabled: true
+      shape: [" N ", "DSD", " B "]
+      ingredients:
+        N: NETHERITE_INGOT
+        D: DIAMOND_BLOCK
+        S: NETHER_STAR
+        B: BLAZE_ROD
+
+  # ---------------------------------------------------------------- STAFF
+  lich_staff:
+    enabled: true
+    material: NETHERITE_SWORD
+    item-model: "havenlegendary:lich_staff"       # -> peacemc:newgenmc/legendary/lich_staff
+    display-name: "&5&lLich Staff"
+    rarity: EPIC
+    unbreakable: true
+    hide-attributes: false
+    melee-damage-multiplier: 1.0
+    description:
+      - "&7Whispers of the dead gather"
+      - "&7around its crystal."
+    ability:
+      type: BOLT
+      name: "Soul Bolt"
+      description:
+        - "&7Fire a twisting bolt of souls up to &f{range} &7blocks"
+        - "&7that strikes the first enemy and slows it."
+      damage: 7.0
+      range: 18.0
+      hit-radius: 0.6
+      knockback: 0.3
+      knockback-lift: 0.15
+      cooldown-seconds: 6
+      potion-effects: ["slowness:60:1"]
+      effects:
+        cast:
+          sounds: ["entity.evoker.cast_spell:0.9:1.2", "particle.soul_escape:0.8:1.3"]
+          particles: ["SOUL:10:0.3:0.3:0.3:0.04"]
+        trail:
+          particles: ["SOUL_FIRE_FLAME:1:0.02:0.02:0.02:0.0"]
+        arc:                                   # the double helix
+          particles: ["DUST_COLOR_TRANSITION:1:0:0:0:0:8A2BE2:00E5FF:1.2"]
+        impact:
+          particles: ["SOUL:16:0.4:0.5:0.4:0.06", "SCULK_SOUL:5:0.3:0.4:0.3:0.02", "DUST_COLOR_TRANSITION:10:0.4:0.5:0.4:0:8A2BE2:00E5FF:1.5"]
+          sounds: ["particle.soul_escape:1.0:0.9", "entity.warden.sonic_boom:0.25:1.8"]
+    recipe:
+      enabled: true
+      shape: [" EW", " BE", "B  "]
+      ingredients:
+        E: ECHO_SHARD
+        W: WITHER_SKELETON_SKULL
+        B: BLAZE_ROD
+
+  # ---------------------------------------------------------------- HAMMER (heavy strike)
+  wrathbone_hammer:
+    enabled: true
+    material: NETHERITE_SWORD
+    item-model: "havenlegendary:wrathbone_hammer" # -> peacemc:deka_weapons_cursed_bones/.../wrathbone_hammer
+    display-name: "&c&lWrathbone Hammer"
+    rarity: EPIC
+    unbreakable: true
+    hide-attributes: false
+    melee-damage-multiplier: 1.0
+    description:
+      - "&7Forged from the bones of a"
+      - "&7thousand angry wardens."
+      - "&bEvery hit launches enemies into the air"
+      - "&b(Wind Burst). Hit while falling to bounce!"
+    # Mace-style Wind Burst passive on normal melee hits
+    melee-burst:
+      enabled: true
+      cooldown-ms: 1500        # delay between two bursts
+      target-launch: 1.1       # upward speed of the enemy you hit (1.1 ~ 5-6 blocks)
+      radius: 3.0              # enemies within this radius of the victim are launched too
+      nearby-launch: 0.8
+      max-targets: 6
+      attacker-bounce: 0.9     # YOU bounce up when you hit while falling (0 = off); fall damage is reset
+      min-fall-distance: 1.5
+      effects:
+        particles: ["GUST_EMITTER_LARGE:1:0:0:0:0", "CRIT:8:0.4:0.2:0.4:0.2"]
+        sounds: ["entity.wind_charge.wind_burst:1.0:1.0"]
+    ability:
+      type: SLAM
+      name: "Wrath Slam"
+      description:
+        - "&7Slam the ground: a triple shock-wave hits up to &f{max_targets}"
+        - "&7enemies within &f{range} &7blocks and launches them."
+      damage: 8.0
+      range: 4.0
+      max-targets: 6
+      knockback: 0.9
+      knockback-lift: 0.6
+      cooldown-seconds: 12
+      potion-effects: ["slowness:40:1"]
+      effects:
+        cast:
+          sounds: ["block.anvil.land:0.8:0.7", "entity.iron_golem.damage:0.8:0.6"]
+          particles: ["EXPLOSION:1:0:0:0:0"]
+        trail:                                 # the expanding rings
+          particles: ["DUST:2:0.1:0.05:0.1:0:9A9A9A:1.7", "CRIT:1:0.1:0.05:0.1:0.05"]
+        arc:                                   # the rising pillar
+          particles: ["CAMPFIRE_COSY_SMOKE:1:0.15:0.1:0.15:0.01", "DUST:2:0.2:0.1:0.2:0:C0392B:1.4"]
+        impact:
+          particles: ["EXPLOSION:1:0:0:0:0", "CRIT:12:0.4:0.2:0.4:0.2", "GUST:1:0:0:0:0"]
+          sounds: ["entity.generic.explode:0.6:0.8", "entity.wind_charge.wind_burst:0.8:0.7"]
+    recipe:
+      enabled: true
+      shape: ["BNB", "BRB", " R "]
+      ingredients:
+        B: BONE_BLOCK
+        N: NETHERITE_INGOT
+        R: BLAZE_ROD
+
+  # ---------------------------------------------------------------- KATANA (dash)
+  dragon_katana:
+    enabled: true
+    material: DIAMOND_SWORD
+    item-model: "havenlegendary:dragon_katana"    # -> peacemc:newgenmc/legendary/dragon_katana/normal
+    display-name: "&4&lDragon Katana"
+    rarity: LEGENDARY
+    unbreakable: true
+    hide-attributes: false
+    melee-damage-multiplier: 1.0
+    description:
+      - "&7Tempered in dragonfire, it cuts"
+      - "&7faster than the eye can follow."
+    ability:
+      type: DASH
+      name: "Dragon Dash"
+      description:
+        - "&7Dash up to &f{range} &7blocks, slicing and igniting"
+        - "&7up to &f{max_targets} &7enemies on your path."
+      damage: 8.0
+      range: 8.0
+      width: 1.4
+      max-targets: 6
+      dash-speed: 1.7          # how far you actually fly (velocity, never a teleport)
+      knockback: 0.35
+      knockback-lift: 0.2
+      fire-ticks: 60           # set targets on fire (ticks, 0 = off)
+      cooldown-seconds: 9
+      potion-effects: []
+      effects:
+        cast:
+          sounds: ["entity.ender_dragon.flap:0.9:1.4", "item.firecharge.use:0.8:1.2"]
+          particles: ["FLAME:14:0.3:0.5:0.3:0.05", "SWEEP_ATTACK:1:0:0:0:0"]
+        trail:
+          particles: ["FLAME:2:0.08:0.08:0.08:0.01", "DUST:1:0.05:0.05:0.05:0:FF3B1F:1.3"]
+        arc:                                   # slash marks and after-images
+          particles: ["DUST_COLOR_TRANSITION:2:0.1:0.1:0.1:0:FF2A00:FFC400:1.4", "SMALL_FLAME:1:0.05:0.05:0.05:0.01"]
+        impact:
+          particles: ["FLAME:14:0.3:0.5:0.3:0.08", "CRIT:10:0.3:0.4:0.3:0.2", "LAVA:2:0.2:0.2:0.2:0"]
+          sounds: ["entity.blaze.shoot:0.7:1.3", "entity.player.attack.crit:0.9:0.9"]
+    recipe:
+      enabled: true
+      shape: [" DN", "DNH", "B  "]
+      ingredients:
+        N: NETHERITE_INGOT
+        D: DIAMOND_BLOCK
+        H: DRAGON_BREATH
+        B: BLAZE_ROD

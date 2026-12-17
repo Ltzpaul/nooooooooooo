@@ -1,0 +1,73 @@
+# ============================================================================
+#  HAVEN LEGENDARY - messages.yml  (legacy & colour codes and &#RRGGBB hex)
+# ============================================================================
+prefix: "&6&lHaven &8» &r"
+
+no-permission: "&cYou do not have permission."
+player-only: "&cThis command can only be used by a player."
+unknown-subcommand: "&cUnknown subcommand. Use &f/havenlegendary help&c."
+help:
+  - "&6&lHaven Legendary &7v{version}"
+  - "&e/hl menu &7- open the main menu"
+  - "&e/hl weapons &7- browse legendary weapons"
+  - "&e/hl upgrade &7- upgrade the weapon in your hand"
+  - "&c/hl give <player> <weapon> &7- give a weapon"
+  - "&c/hl spawner <player> <mob> [amount] &7- give ONE compressed spawner holding <amount>"
+  - "&c/hl inspect &7- inspect the held item or the spawner you look at"
+  - "&c/hl reload &7- reload all configuration"
+  - "&c/hl debug &7- toggle debug and show status"
+reload-success: "&aConfiguration reloaded. &7({weapons} weapons, {recipes} recipes)"
+reload-failed: "&cReload failed, see console. The previous configuration stays active where possible."
+player-not-found: "&cPlayer &f{player} &cis not online."
+weapon-unknown: "&cUnknown weapon &f{weapon}&c. Available: &f{list}"
+weapon-unavailable: "&cWeapon &f{weapon} &cis unavailable: &7{reason}"
+give-success: "&aGave &f{weapon} &ato &f{player}&a."
+give-received: "&aYou received &f{weapon}&a."
+mob-unknown: "&c&f{mob} &cis not a spawnable mob."
+amount-invalid: "&cAmount must be a whole number between 1 and {max}."
+spawner-given: "&aGave &f{player} &aone &f{mob} Spawner &7(stack of {count})&a."
+spawner-received: "&aYou received a &f{mob} Spawner &7(stack of {count})&a."
+inspect-nothing: "&7Hold a legendary item or look at a spawner block."
+inspect-weapon:
+  - "&6Legendary weapon: &f{weapon} &7(id {id})"
+  - "&7Level: &f{level} &7Signature: {valid} &7Serial: &8{serial}"
+inspect-spawner-item: "&6Spawner item: &f{mob} &7x&a{count} &7Signature: {valid}"
+inspect-spawner-block: "&6Spawner block: &f{mob} &7x&a{count}"
+inspect-invalid: "&cThis item carries Haven data but the signature is INVALID (spoofed or edited)."
+debug-on: "&aDebug enabled."
+debug-off: "&7Debug disabled."
+debug-status:
+  - "&6Weapon models: &f{pack}"
+  - "&6Weapons: &f{weapons} &7| unavailable: &f{unavailable}"
+  - "&6Recipes registered: &f{recipes}"
+  - "&6Spawner nerf mode: &f{mode} &7| stacking: &f{stacking}"
+
+# ------------------------------------------------------------- abilities
+ability-cooldown: "&c{weapon} &7{bar} &f{time}s"
+ability-ready: "&a✔ {weapon} &7is ready"
+ability-used: "&6{ability}!"
+ability-no-permission: "&cYou may not use legendary weapons."
+ability-world-disabled: "&cAbilities are disabled in this world."
+ability-invalid-item: "&cThis item is not a valid legendary weapon."
+damage-feedback: "&c⚔ &f{damage}"
+kill-notification: "&7Slain &c{victim} &7with {weapon}&7."
+
+# ------------------------------------------------------------- upgrades
+upgrade-hold: "&cHold a legendary weapon in your main hand."
+upgrade-disabled: "&cUpgrades are disabled."
+upgrade-max: "&cThis weapon is already at the maximum level."
+upgrade-missing: "&cMissing for level {level}: &f{missing}"
+upgrade-success: "&a{weapon} &aupgraded to level &f{level}&a!"
+
+# ------------------------------------------------------------- spawners
+spawner-drop-obtained: "&6You obtained a &e{mob} Spawner&6!"
+stack-added: "&aAdded &f{added} &ato the stack. &7Stack: &a{total} &7{mob} spawners"
+stack-mismatch: "&cOnly identical spawners can be merged (stack: {stack}, item: {item})."
+stack-overflow: "&cThat would exceed the maximum stack size."
+stack-denied: "&cYou cannot build here."
+stack-creative: "&cSpawner stacking is disabled in creative mode."
+stack-permission: "&cYou may not stack spawners."
+stack-no-type: "&cThis spawner has no recognisable mob type."
+spawn-egg-blocked: "&cSpawn eggs cannot change a spawner."
+silk-required: "&cYou need Silk Touch to break spawners."
+vanilla-spawner-blocked: "&cPlain spawner items cannot be placed. Use a Haven spawner."
