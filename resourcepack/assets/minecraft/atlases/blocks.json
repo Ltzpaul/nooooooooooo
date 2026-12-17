@@ -1,0 +1,14 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:directory",
+      "source": "deka_weapons_cursed_bones",
+      "prefix": "deka_weapons_cursed_bones/"
+    },
+    {
+      "type": "minecraft:directory",
+      "source": "newgenmc",
+      "prefix": "newgenmc/"
+    }
+  ]
+}
